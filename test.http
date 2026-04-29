@@ -1,0 +1,152 @@
+### ═══════════════════════════════════════════
+### SAO QR Backend - API Tests
+###
+### วิธีใช้ใน VS Code:
+###   1. Install extension "REST Client" (Huachao Mao)
+###   2. คลิก "Send Request" เหนือแต่ละ ### block
+###   3. หลัง login: copy access_token → paste ที่ @token ด้านล่าง
+### ═══════════════════════════════════════════
+
+@host = http://localhost:3000
+@token = paste_access_token_here_after_login
+
+### 1. Health check
+GET {{host}}/health
+
+### 2. Login (admin / ChangeMe!123)
+POST {{host}}/auth/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "ChangeMe!123"
+}
+
+### 3. Get my profile
+GET {{host}}/auth/me
+Authorization: Bearer {{token}}
+
+### 4. Create new user (admin only)
+POST {{host}}/auth/register
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "username": "officer1",
+  "password": "Officer@2026",
+  "role": "user",
+  "full_name": "เจ้าหน้าที่ทดสอบ",
+  "email": "officer1@sao.go.th"
+}
+
+### 5. Save QR (after frontend generates)
+POST {{host}}/qr
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "qr_type": "Text/URL",
+  "content": "https://www.sao.go.th",
+  "label": "หน้าหลัก สตง.",
+  "is_encrypted": false,
+  "qr_color": "#000000",
+  "bg_color": "#ffffff",
+  "qr_size": "512x512"
+}
+
+### 6. Save encrypted QR
+POST {{host}}/qr
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "qr_type": "Text/URL",
+  "content": "abc123def456789012345678aabbccddeeff",
+  "is_encrypted": true,
+  "expiry_ts": 1893456000000
+}
+
+### 7. Get history
+GET {{host}}/qr/history?limit=20
+Authorization: Bearer {{token}}
+
+### 8. Verify QR by content
+POST {{host}}/qr/verify
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "content": "https://www.sao.go.th"
+}
+
+### 9. Batch QR
+POST {{host}}/qr/batch
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "items": [
+    { "content": "https://www.sao.go.th" },
+    { "content": "https://audit.sao.go.th" }
+  ]
+}
+
+### 10. Save template
+POST {{host}}/templates
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "QR สีดำมาตรฐาน",
+  "settings": {
+    "qrColor": "#000000",
+    "bgColor": "#ffffff",
+    "qrSize": "512x512"
+  }
+}
+
+### 11. Get templates
+GET {{host}}/templates
+Authorization: Bearer {{token}}
+
+### 12. Create API key
+POST {{host}}/admin/api-keys
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "name": "External integration" }
+
+### 13. List API keys
+GET {{host}}/admin/api-keys
+Authorization: Bearer {{token}}
+
+### 14. Stats
+GET {{host}}/admin/stats
+Authorization: Bearer {{token}}
+
+### 15. Audit log
+GET {{host}}/admin/audit?limit=20
+Authorization: Bearer {{token}}
+
+### 16. Verify hash chain
+GET {{host}}/admin/audit/verify-chain
+Authorization: Bearer {{token}}
+
+### 17. Audit stats
+GET {{host}}/admin/audit/stats
+Authorization: Bearer {{token}}
+
+### 18. List users
+GET {{host}}/admin/users
+Authorization: Bearer {{token}}
+
+### 19. PDPA: Accept
+POST {{host}}/auth/pdpa/accept
+Authorization: Bearer {{token}}
+
+### 20. Logout
+POST {{host}}/auth/logout
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ }

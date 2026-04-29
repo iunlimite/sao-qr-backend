@@ -1,0 +1,15 @@
+{
+  "editor.formatOnSave": false,
+  "editor.tabSize": 2,
+  "editor.insertSpaces": true,
+  "files.eol": "\n",
+  "files.exclude": {
+    "**/node_modules": true,
+    "**/.env": false
+  },
+  "rest-client.environmentVariables": {
+    "$shared": {
+      "host": "http://localhost:3000"
+    }
+  }
+}

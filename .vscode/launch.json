@@ -1,0 +1,38 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "🚀 Start Backend",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/src/server.js",
+      "envFile": "${workspaceFolder}/.env",
+      "console": "integratedTerminal",
+      "skipFiles": ["<node_internals>/**", "**/node_modules/**"],
+      "restart": true
+    },
+    {
+      "name": "🛢️  Run Migration",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/src/utils/migrate.js",
+      "envFile": "${workspaceFolder}/.env",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "⚠️  Reset Database",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/src/utils/reset.js",
+      "envFile": "${workspaceFolder}/.env",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "🔧 Setup (Generate Secrets)",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/src/utils/setup.js",
+      "console": "integratedTerminal"
+    }
+  ]
+}
