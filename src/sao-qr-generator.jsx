@@ -3,7 +3,7 @@ import { useState, useRef, useCallback, useEffect, useMemo } from "react";
 /* ═══════════════════════════════════════════
    API Client — เชื่อมกับ backend
    ═══════════════════════════════════════════ */
-const API_BASE = import.meta.env?.VITE_API_BASE || "http://localhost:3000";
+const API_BASE = import.meta.env?.VITE_API_BASE || "https://sao-qr-backend-production.up.railway.app";
 const TOKEN_KEY = "sao_qr_token";
 const REFRESH_KEY = "sao_qr_refresh";
 const USER_KEY = "sao_qr_user";
